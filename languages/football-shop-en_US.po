@@ -1,0 +1,106 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Football Shirts Shop 1.0.0\\n"
+"Language: en_US\\n"
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Content-Transfer-Encoding: 8bit\\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\\n"
+
+msgid "Przejdź do treści"
+msgstr "Skip to content"
+
+msgid "Menu główne"
+msgstr "Main menu"
+
+msgid "Wybór języka"
+msgstr "Language selector"
+
+msgid "Otwórz wyszukiwarkę"
+msgstr "Open product search"
+
+msgid "Waluta: polski złoty"
+msgstr "Currency: Polish zloty"
+
+msgid "Infolinia"
+msgstr "Hotline"
+
+msgid "Konto"
+msgstr "Account"
+
+msgid "Zaloguj się"
+msgstr "Sign in"
+
+msgid "Zobacz koszyk"
+msgstr "View cart"
+
+msgid "Sklep"
+msgstr "Shop"
+
+msgid "Koszyk"
+msgstr "Cart"
+
+msgid "Moje konto"
+msgstr "My account"
+
+msgid "Filtry"
+msgstr "Filters"
+
+msgid "Kategorie / Ligi"
+msgstr "Categories / Leagues"
+
+msgid "Cena"
+msgstr "Price"
+
+msgid "Marka"
+msgstr "Brand"
+
+msgid "Rozmiar"
+msgstr "Size"
+
+msgid "Sezon"
+msgstr "Season"
+
+msgid "Drużyna"
+msgstr "Team"
+
+msgid "Rodzaj koszulki"
+msgstr "Shirt type"
+
+msgid "Brak koszulek spełniających podane kryteria."
+msgstr "No shirts match the selected filters."
+
+msgid "Zobacz produkt: %s"
+msgstr "View product: %s"
+
+msgid "Promocja"
+msgstr "Sale"
+
+msgid "Oryginalne i retro koszulki piłkarskie dla kolekcjonerów i kibiców. Najwyższa jakość i unikalne egzemplarze z całego świata."
+msgstr "Original and retro football shirts for collectors and supporters. High quality and unique pieces from around the world."
+
+msgid "Nawigacja"
+msgstr "Navigation"
+
+msgid "Kontakt"
+msgstr "Contact"
+
+msgid "Możesz przypisać menu stopki w panelu admina."
+msgstr "You can assign a footer menu in the admin panel."
+
+msgid "Wszelkie prawa zastrzeżone."
+msgstr "All rights reserved."
+
+msgid "Czy chodziło Ci o:"
+msgstr "Did you mean:"
+
+msgid "Nie znaleziono strony"
+msgstr "Page not found"
+
+msgid "Podany adres nie istnieje albo strona została przeniesiona. Wróć do sklepu lub wyszukaj produkt."
+msgstr "The address does not exist or the page has moved. Return to the shop or search for a product."
+
+msgid "Wróć do sklepu"
+msgstr "Return to shop"
+
+msgid "FootballShirts – koszulki piłkarskie dla kibiców i kolekcjonerów. Odkryj kolekcję klubów oraz lig."
+msgstr "FootballShirts – football shirts for supporters and collectors. Explore clubs and leagues."
