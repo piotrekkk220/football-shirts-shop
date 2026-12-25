@@ -185,14 +185,8 @@ function football_shop_english_social_description(string $description): string {
     if (!football_shop_is_english()) {
         return $description;
     }
-    if (is_front_page() || is_post_type_archive('product')) {
-        return 'Explore FootballShirts, a football-shirt store concept created as a portfolio demonstration.';
-    }
-    if (is_product()) {
-        $excerpt = wp_strip_all_tags(get_the_excerpt());
-        return $excerpt
-            ? wp_trim_words($excerpt, 30, '')
-            : get_the_title() . ' football shirt presented by FootballShirts.';
+    if (football_shop_is_store_home() || is_product()) {
+        return football_shop_social_description();
     }
     if (is_product_category()) {
         return 'Browse football shirts in the ' .

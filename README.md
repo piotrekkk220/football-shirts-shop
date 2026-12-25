@@ -26,6 +26,12 @@ A club name can appear with or without FC. The [search module](inc/woocommerce/s
 | --- | --- |
 | ![FootballShirts desktop](docs/desktop.jpg) | <img src="docs/mobile.jpg" width="220" alt="FootballShirts mobile"> |
 
+## Technical SEO
+
+The [SEO module](inc/seo/schema.php) generates product descriptions in Polish and English and links the two store home pages with `hreflang`. Product filters and checkout views stay out of search results. The XML sitemap at `/sitemap.xml` includes language alternatives.
+
+Compare `/` and `/en/`, then check a product page for its name in the description and its canonical URL.
+
 ## Performance
 
 - [ ] Lighthouse — add a dated screenshot with the URL and device profile.

@@ -14,7 +14,7 @@ function football_shop_default_social_image(): string {
     $path = get_template_directory() . '/assets/images/footballshirts-open-graph.jpg';
     return file_exists($path)
         ? get_template_directory_uri() . '/assets/images/footballshirts-open-graph.jpg'
-        : '';
+        : get_theme_file_uri('docs/desktop.jpg');
 }
 
 function football_shop_canonical_url(): string {
@@ -83,25 +83,33 @@ function football_shop_output_store_schema(): void {
         $schema['logo'] = wp_get_attachment_image_url($logo_id, 'full');
     }
     echo '<script type="application/ld+json">' .
-        wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) .
+        wp_json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) .
         '</script>' .
         "\n";
 }
 add_action('wp_head', 'football_shop_output_store_schema', 20);
 
 function football_shop_social_description(): string {
-    if (football_shop_is_english()) {
-        return football_shop_english_social_description('');
+    $english = football_shop_is_english();
+    if (football_shop_is_store_home()) {
+        return $english
+            ? 'Browse football shirts for fans and collectors at FootballShirts. Filter the collection by team, brand, season and size.'
+            : 'Koszulki piłkarskie dla kibiców i kolekcjonerów w FootballShirts. Wybierz drużynę, markę, sezon i rozmiar, aby znaleźć swój model.';
     }
     if (is_product()) {
-        $description = wp_strip_all_tags(get_the_excerpt());
-        if ($description) {
-            return wp_trim_words($description, 30, '');
-        }
+        $name = wp_strip_all_tags(get_the_title(get_queried_object_id()), true);
         return sprintf(
-            __('Koszulka piłkarska %s dostępna w sklepie FootballShirts.', 'football-shop'),
-            get_the_title(),
+            $english
+                ? '%s at FootballShirts. Explore the product photos, check available sizes and see delivery options.'
+                : '%s w FootballShirts. Obejrzyj zdjęcia produktu, sprawdź dostępne rozmiary i opcje dostawy.',
+            $name,
         );
+    }
+    if ($english) {
+        return football_shop_english_social_description('');
+    }
+    if (is_page()) {
+        return get_the_title(get_queried_object_id()) . ' – informacje dla klientów sklepu z koszulkami piłkarskimi FootballShirts.';
     }
     if (is_product_category()) {
         $description = wp_strip_all_tags(term_description());
@@ -140,6 +148,7 @@ function football_shop_output_social_meta(): void {
             ? wp_get_attachment_image_url($logo_id, 'full')
             : football_shop_default_social_image();
     }
+    echo '<meta property="og:site_name" content="FootballShirts">' . "\n";
     echo '<meta property="og:locale" content="' .
         esc_attr(str_starts_with(football_shop_public_request_path(), '/en/') ? 'en_US' : 'pl_PL') .
         '">' .
@@ -150,8 +159,6 @@ function football_shop_output_social_meta(): void {
     echo '<meta property="og:url" content="' . esc_url($url) . '">' . "\n";
     if ($image) {
         echo '<meta property="og:image" content="' . esc_url($image) . '">' . "\n";
-        echo '<meta property="og:image:width" content="1200">' . "\n";
-        echo '<meta property="og:image:height" content="630">' . "\n";
         echo '<meta name="twitter:image" content="' . esc_url($image) . '">' . "\n";
     }
     echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
@@ -233,6 +240,9 @@ function football_shop_render_sitemap(): void {
 add_action('template_redirect', 'football_shop_render_sitemap', 0);
 
 function football_shop_robots_txt(string $output, bool $public): string {
+    if (!$public) {
+        return $output;
+    }
     $sitemap = 'Sitemap: ' . home_url('/sitemap.xml');
     $output = preg_replace('/^Sitemap:.*$/mi', $sitemap, $output) ?? $output;
     return str_contains($output, $sitemap) ? $output : rtrim($output) . "\n\n" . $sitemap . "\n";
@@ -272,3 +282,37 @@ add_filter('wp_robots', static function (array $robots): array {
     }
     return $robots;
 });
+
+/** The store archive has no page translations in the standard language switcher. */
+function football_shop_home_alternates(): void {
+    if (!football_shop_is_store_home() || is_search() || is_paged() || is_404()) {
+        return;
+    }
+    foreach (['pl' => '/', 'en' => '/en/', 'x-default' => '/'] as $language => $path) {
+        printf(
+            "<link rel=\"alternate\" hreflang=\"%s\" href=\"%s\">\n",
+            esc_attr($language),
+            esc_url(home_url($path)),
+        );
+    }
+}
+add_action('wp_head', 'football_shop_home_alternates', 8);
+
+/** Informational pages are separate from WooCommerce product and store schemas. */
+add_action('wp_head', static function () {
+    if (!is_page() || football_shop_is_store_home() || is_cart() || is_checkout() || is_account_page()) {
+        return;
+    }
+    $page = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebPage',
+        'name' => wp_get_document_title(),
+        'description' => football_shop_social_description(),
+        'inLanguage' => football_shop_is_english() ? 'en' : 'pl',
+        'url' => football_shop_canonical_url(),
+    ];
+    printf(
+        "<script type=\"application/ld+json\">%s</script>\n",
+        wp_json_encode($page, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG),
+    );
+}, 20);
