@@ -42,6 +42,32 @@ function football_shop_render_cookie_consent(): void {
             </div>
         </div>
     </section>
+    <script>
+    (() => {
+      const consent = document.querySelector('#football-shop-consent');
+      if (consent) {
+        const consentKey = 'football_shop_cookie_consent';
+        let savedConsent;
+        try { savedConsent = window.localStorage.getItem(consentKey); } catch {}
+        if (!savedConsent) {
+          consent.hidden = false;
+        } else {
+          document.documentElement.dataset.cookieConsent = savedConsent;
+        }
+        const saveConsent = (level) => {
+          try { window.localStorage.setItem(consentKey, level); } catch {}
+          consent.hidden = true;
+          document.documentElement.dataset.cookieConsent = level;
+        };
+        consent
+          .querySelector('.football-shop-consent__necessary')
+          ?.addEventListener('click', () => saveConsent('necessary'));
+        consent
+          .querySelector('.football-shop-consent__accept')
+          ?.addEventListener('click', () => saveConsent('all'));
+      }
+    })();
+    </script>
     <?php
 }
-add_action('wp_footer', 'football_shop_render_cookie_consent', 5);
+add_action('wp_body_open', 'football_shop_render_cookie_consent', 5);

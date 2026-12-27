@@ -46,6 +46,10 @@ function football_shop_enqueue_assets(): void {
     $modules = ['main', 'search', 'cart'];
     if (is_front_page() || is_shop() || is_product_taxonomy() || is_search()) {
         $modules[] = 'filters';
+        // Keep dependency order, but let the catalogue paint before jQuery loads.
+        foreach (['jquery', 'jquery-core', 'jquery-migrate', 'wc-jquery-blockui', 'wc-add-to-cart', 'wc-js-cookie', 'woocommerce'] as $handle) {
+            wp_scripts()->add_data($handle, 'group', 1);
+        }
     }
     if (is_product()) {
         $modules[] = 'gallery';
@@ -69,3 +73,11 @@ function football_shop_enqueue_assets(): void {
     }
 }
 add_action('wp_enqueue_scripts', 'football_shop_enqueue_assets', 100);
+
+add_action('wp_head', static function (): void {
+    foreach (['inter', 'oswald'] as $family) {
+        $url = get_theme_file_uri('assets/fonts/' . $family . '-latin-wght-normal.woff2');
+        printf('<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "
+", esc_url($url));
+    }
+}, 2);

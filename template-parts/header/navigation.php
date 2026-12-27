@@ -48,7 +48,7 @@ $cart_aria_label = $is_english ? 'Open cart' : 'Otwórz koszyk';
 <!-- 1. Górny pasek nagłówka (Narzędzia | Logo | Konto i Koszyk) -->
 <div class="header-main-bar">
     <div class="container header-main-bar__inner">
-        
+
         <!-- Lewa sekcja: Szukajka, Waluta, Wybór Języka -->
         <div class="header-tools-left">
             <button type="button" class="header-search-btn" aria-label="<?php esc_attr_e(
@@ -57,7 +57,7 @@ $cart_aria_label = $is_english ? 'Open cart' : 'Otwórz koszyk';
             ); ?>" aria-expanded="false" aria-controls="site-search">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             </button>
-            
+
             <span class="header-meta-item" aria-label="<?php esc_attr_e(
                 'Waluta: polski złoty',
                 'football-shop',
@@ -120,11 +120,11 @@ $cart_aria_label = $is_english ? 'Open cart' : 'Otwórz koszyk';
             <?php if (class_exists('WooCommerce')): ?>
                 <!-- Przycisk wysuwanego koszyka -->
                 <div class="header-cart-wrapper">
-                    <button type="button" class="cart-icon cart-drawer-toggle" aria-controls="football-shop-cart-drawer" aria-expanded="false" aria-label="<?php echo esc_attr(
+                    <button type="button" class="cart-icon cart-drawer-toggle" id="shop-cart-toggle" aria-labelledby="shop-cart-toggle shop-cart-count" aria-controls="football-shop-cart-drawer" aria-expanded="false" aria-label="<?php echo esc_attr(
                         $cart_aria_label,
                     ); ?>">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                        <span class="cart-icon__count"><?php echo esc_html((string) $cart_count); ?></span>
+                        <span id="shop-cart-count"><span class="cart-icon__count"><?php echo esc_html((string) $cart_count); ?></span></span>
                     </button>
                 </div>
             <?php endif; ?>

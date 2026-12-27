@@ -1,0 +1,1108 @@
+/* --- Układ Strony Sklepu (Katalogu) --- */
+.shop-page-wrapper {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+/* Sekcja produktów i Toolbar */
+.shop-header {
+  margin-bottom: 24px;
+}
+
+.shop-title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.shop-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid #eaeaea;
+  border-bottom: 1px solid #eaeaea;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.shop-toolbar select {
+  padding: 6px 12px;
+  border: 1px solid #ddd;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.85rem;
+  background-color: var(--color-white);
+  cursor: pointer;
+}
+
+/* ===========================
+   TABLETY
+=========================== */
+@media (max-width: 1200px) {
+  .shop-page-wrapper {
+    gap: 24px;
+    padding-inline: 20px;
+  }
+
+  .shop-products-content {
+    min-width: 0;
+  }
+
+  ul.products.grid-3-cols {
+    margin: 24px 0 0;
+    padding: 0;
+  }
+}
+
+/* ===========================
+   TELEFONY
+=========================== */
+@media (max-width: 768px) {
+  .shop-page-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-inline: 16px;
+  }
+
+  .shop-sidebar {
+    width: 100%;
+    margin: 0;
+  }
+
+  .shop-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .shop-toolbar select {
+    width: 100%;
+  }
+
+  .shop-products-content {
+    width: 100%;
+  }
+
+  ul.products.grid-3-cols {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 16px;
+    margin-top: 0;
+    padding: 0;
+  }
+}
+
+/* ===========================
+   MAŁE TELEFONY
+=========================== */
+@media (max-width: 480px) {
+  .shop-page-wrapper {
+    padding-inline: 12px;
+  }
+
+  ul.products.grid-3-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .shirt-card__content {
+    padding: 12px;
+  }
+
+  .shirt-card__title {
+    font-size: 0.95rem;
+  }
+
+  .shirt-card__price {
+    font-size: 1rem;
+  }
+
+  .shirt-card__btn {
+    padding: 9px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+.search-suggestion {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-gray-light);
+  font-size: 0.92rem;
+}
+
+.search-suggestion a {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Skrócone listy w filtrach */
+.shop-filter-list:not(.is-expanded) > li:nth-child(n + 6),
+.shop-filter-list:not(.is-expanded) > .shop-filter-option:nth-child(n + 6),
+.shop-filter-list:not(.is-expanded) .woocommerce-widget-layered-nav-list > li:nth-child(n + 6) {
+  display: none;
+}
+
+.shop-filter-list__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.shop-filter-list__toggle::after {
+  content: '↓';
+  font-size: 1rem;
+  transition: transform var(--transition-fast);
+}
+
+.shop-filter-list.is-expanded + .shop-filter-list__toggle::after {
+  transform: rotate(180deg);
+}
+
+/* Paginacja katalogu */
+.shop-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 44px;
+}
+
+.woocommerce-pagination ul.page-numbers {
+  flex-wrap: wrap;
+}
+.woocommerce-pagination .page-numbers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.woocommerce-pagination .page-numbers li {
+  margin: 0;
+}
+
+.woocommerce-pagination .page-numbers a,
+.woocommerce-pagination .page-numbers .current {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #e4e4e4;
+  border-radius: 50%;
+  color: var(--color-dark);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.woocommerce-pagination .page-numbers a:hover,
+.woocommerce-pagination .page-numbers a:focus-visible {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-white);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.woocommerce-pagination .page-numbers .current {
+  border-color: var(--color-dark);
+  background: var(--color-dark);
+  color: var(--color-white);
+}
+
+.woocommerce-pagination .page-numbers .next,
+.woocommerce-pagination .page-numbers .prev {
+  font-size: 1.25rem;
+}
+
+@media (max-width: 480px) {
+  .woocommerce-pagination .page-numbers {
+    gap: 5px;
+  }
+
+  .woocommerce-pagination .page-numbers a,
+  .woocommerce-pagination .page-numbers .current {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.shop-active-filter {
+  align-items: center;
+  background: #fff4f4;
+  border-left: 3px solid var(--color-primary);
+  display: inline-flex;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 9px 10px 9px 12px;
+}
+
+.shop-active-filter a {
+  align-items: center;
+  background: var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-white);
+  display: inline-flex;
+  font-size: 1rem;
+  height: 20px;
+  justify-content: center;
+  line-height: 1;
+  text-decoration: none;
+  width: 20px;
+}
+
+/* Precyzyjnie wyśrodkowany przycisk zdjęcia aktywnego filtra */
+.shop-active-filter a {
+  font-size: 0;
+  line-height: 0;
+}
+
+.shop-active-filter a::before {
+  content: '×';
+  font-size: 1rem;
+  line-height: 1;
+  transform: translateY(-0.5px);
+}
+
+/* Przycisk × centrowany niezależnie od metryk kroju pisma */
+.shop-active-filter a {
+  display: grid;
+  position: relative;
+  place-items: center;
+}
+
+.shop-active-filter a::before {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: none;
+}
+
+/* Tytuł katalogu, licznik wyników i sortowanie w jednym wierszu */
+.shop-header__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.shop-header__title-row .shop-title {
+  margin: 0;
+}
+
+.shop-header__title-row .shop-toolbar {
+  flex: 1;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  padding: 0;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  .shop-header__title-row,
+  .shop-header__title-row .shop-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+/* Mobile catalogue: filters are available on demand and products retain usable width. */
+.shop-filters-toggle {
+  display: none;
+}
+@media (max-width: 768px) {
+  .shop-filters-toggle {
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+    border: 1px solid #dedede;
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    color: var(--color-dark);
+    cursor: pointer;
+    display: inline-flex;
+    font: 700 0.82rem/1 var(--font-primary);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .shop-filters-toggle span {
+    color: var(--color-primary);
+    font-size: 1.1rem;
+  }
+  .shop-sidebar.is-mobile-collapsible:not(.is-open) {
+    display: none;
+  }
+  .shop-sidebar.is-mobile-collapsible.is-open {
+    animation: shop-filters-reveal 0.24s ease both;
+  }
+}
+@media (max-width: 480px) {
+  ul.products.grid-3-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .shirt-card__content {
+    padding: 16px;
+  }
+  .shirt-card__title {
+    font-size: 1.1rem;
+  }
+  .shirt-card__btn {
+    min-height: 44px;
+    padding: 11px 14px;
+  }
+}
+@keyframes shop-filters-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-sidebar.is-mobile-collapsible.is-open {
+    animation: none;
+  }
+}
+/* One combined filter form: selections persist until the explicit submit. */
+.shop-filters-form {
+  display: block;
+}
+.shop-filters-form__heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.shop-filters-form__heading .shop-sidebar__title {
+  flex: 1;
+  margin: 0;
+}
+.shop-filters-form__clear {
+  color: var(--color-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.shop-filters-form .shop-filter-widget {
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+}
+.shop-filters-form .shop-filter-widget legend {
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid #ededed;
+  color: var(--color-dark);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.shop-filter-option {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  color: #444;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.shop-filter-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+.shop-filter-option small {
+  color: #888;
+  font-size: 0.75rem;
+}
+.shop-filter-price > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.shop-filter-price label {
+  color: #666;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.shop-filter-price input {
+  width: 100%;
+  min-height: 38px;
+  margin-top: 5px;
+  padding: 8px 9px;
+  border: 1px solid #d8d8d8;
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+.shop-filters-form__submit {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-dark);
+  color: var(--color-white);
+  cursor: pointer;
+  font: 800 0.8rem/1 var(--font-primary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+.shop-filters-form__submit:hover,
+.shop-filters-form__submit:focus-visible {
+  background: var(--color-primary);
+  color: var(--color-white);
+  transform: translateY(-1px);
+}
+@media (max-width: 768px) {
+  .shop-sidebar {
+    padding: 18px;
+  }
+  .shop-filters-form__submit {
+    position: sticky;
+    bottom: 12px;
+    z-index: 1;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  }
+}
+/* Dual price slider, submitted only with the main filter button. */
+.shop-filter-price__ranges {
+  position: relative;
+  height: 28px;
+  margin: 4px 2px 10px;
+}
+.shop-filter-price__range {
+  position: absolute;
+  inset: 7px 0 auto;
+  width: 100%;
+  height: 5px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+.shop-filter-price__range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: #dfdfdf;
+}
+.shop-filter-price__range::-moz-range-track {
+  height: 5px;
+  border-radius: 999px;
+  background: #dfdfdf;
+}
+.shop-filter-price__range::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--color-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  cursor: grab;
+  pointer-events: auto;
+}
+.shop-filter-price__range::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  cursor: grab;
+  pointer-events: auto;
+}
+.shop-filter-price__range:focus-visible {
+  outline: none;
+}
+.shop-filter-price__range:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid rgba(227, 6, 19, 0.3);
+  outline-offset: 3px;
+}
+.shop-filter-price__inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.shop-filter-price > div.shop-filter-price__inputs {
+  display: grid;
+}
+.shop-filter-price > .shop-filter-price__ranges {
+  display: block;
+  grid-template-columns: none;
+}
+
+/* Individual removable chips for every active criterion. */
+.shop-active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+}
+.shop-active-filters__label {
+  color: #555;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.shop-active-filters .shop-active-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 7px 8px 7px 10px;
+  border: 1px solid #ffd5d7;
+  border-left: 3px solid var(--color-primary);
+  background: #fff5f5;
+  color: var(--color-dark);
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+.shop-active-filters .shop-active-filter b {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.shop-active-filters .shop-active-filter:hover,
+.shop-active-filters .shop-active-filter:focus-visible {
+  border-color: var(--color-primary);
+  background: #ffe9e9;
+  outline: none;
+}
+.shop-active-filters__clear {
+  margin-left: 4px;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .shop-active-filters {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .shop-active-filters__clear {
+    margin-left: 0;
+  }
+}
+/* Refined price range control: one rail and a visible selected interval. */
+.shop-filter-price__ranges {
+  --price-range-start: 0%;
+  --price-range-end: 100%;
+  height: 34px;
+  margin: 8px 2px 14px;
+}
+.shop-filter-price__ranges::before,
+.shop-filter-price__ranges::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  height: 5px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+.shop-filter-price__ranges::before {
+  right: 0;
+  left: 0;
+  background: #dedede;
+}
+.shop-filter-price__ranges::after {
+  left: var(--price-range-start);
+  right: calc(100% - var(--price-range-end));
+  background: var(--color-primary);
+}
+.shop-filter-price__range {
+  inset: 0;
+  z-index: 1;
+  height: 30px;
+}
+.shop-filter-price__range--min {
+  z-index: 2;
+}
+.shop-filter-price__range--max {
+  z-index: 3;
+}
+.shop-filter-price__range::-webkit-slider-runnable-track {
+  height: 5px;
+  background: transparent;
+}
+.shop-filter-price__range::-moz-range-track {
+  height: 5px;
+  background: transparent;
+}
+.shop-filter-price__range::-webkit-slider-thumb {
+  width: 17px;
+  height: 17px;
+  margin-top: -6px;
+  border: 2px solid var(--color-white);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.28);
+}
+.shop-filter-price__range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-white);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.28);
+}
+.shop-filter-price__inputs {
+  margin-top: 0;
+}
+.shop-filter-price__inputs label {
+  display: grid;
+  gap: 6px;
+  color: #666;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.shop-filter-price > .shop-filter-price__inputs input {
+  min-height: 40px;
+  margin-top: 0;
+}
+/* Pixel-stable centring for the remove icon in active filter chips. */
+.shop-active-filters .shop-active-filter b {
+  line-height: 0;
+}
+.shop-active-filters .shop-active-filter b::before {
+  content: '×';
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform: translateY(-0.5px);
+}
+.shop-active-filters .shop-active-filter b {
+  font-size: 0;
+}
+
+/* Restore the visible remove glyph while retaining optical centring. */
+.shop-active-filters .shop-active-filter b {
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  line-height: 1;
+  transform: translateY(-0.5px);
+}
+.shop-active-filters .shop-active-filter b::before {
+  content: none;
+}
+
+/* Range controls must not inherit the box styling intended for number inputs. */
+.shop-filter-price input.shop-filter-price__range {
+  box-sizing: border-box;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+/* Font-independent optical centring of the remove glyph. */
+.shop-active-filters .shop-active-filter b {
+  font-size: 0;
+  transform: none;
+}
+.shop-active-filters .shop-active-filter b::after {
+  content: '×';
+  display: block;
+  color: var(--color-white);
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 16px;
+  transform: translateY(-1px);
+}
+/* Use a geometric SVG cross rather than font metrics inside active-filter controls. */
+.shop-active-filters .shop-active-filter b {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  font-size: 0;
+  line-height: 0;
+  transform: none;
+}
+.shop-active-filters .shop-active-filter b::after {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  transform: none;
+  background: center / 10px 10px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.25 2.25 9.75 9.75M9.75 2.25 2.25 9.75' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+/* Centre the active-filter cross using the same grid method as cart-item removal. */
+.shop-active-filters .shop-active-filter b {
+  display: grid;
+  place-items: center;
+  font-size: 0;
+  line-height: 0;
+  transform: none;
+}
+.shop-active-filters .shop-active-filter b::after {
+  content: '×';
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: none;
+  color: var(--color-white);
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+  transform: none;
+}
+/* Compact two-column product grid on phone screens. */
+@media (max-width: 480px) {
+  ul.products.grid-3-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .shirt-card__content {
+    padding: 11px;
+  }
+  .shirt-card__title {
+    font-size: 0.9rem;
+    line-height: 1.28;
+  }
+  .shirt-card__price {
+    margin-top: 8px;
+    font-size: 1rem;
+  }
+  .shirt-card__btn {
+    min-height: 40px;
+    padding: 9px 6px;
+    font-size: 0.66rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
+/* Do not let the mobile filter action overlap range controls while scrolling. */
+@media (max-width: 768px) {
+  .shop-filters-form__submit {
+    position: static;
+    z-index: auto;
+    box-shadow: none;
+  }
+}
+
+/* The mobile submit button stays in normal flow so range handles cannot overlap it. */
+@media (max-width: 768px) {
+  .shop-filters-form__submit {
+    position: static;
+    z-index: auto;
+    box-shadow: none;
+  }
+}
+
+/* Keep the mobile action above, never mixed with the price handles. */
+@media (max-width: 768px) {
+  .shop-filters-form {
+    padding-bottom: 58px;
+    position: relative;
+  }
+
+  .shop-filter-price,
+  .shop-filter-price__ranges,
+  .shop-filter-price__range {
+    z-index: 0;
+  }
+
+  .shop-filters-form__submit {
+    background: var(--color-dark);
+    bottom: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    position: sticky;
+    z-index: 10;
+  }
+}
+/* Balanced dual range: inset rail and smaller, clean handles. */
+.shop-filter-price__ranges {
+  height: 28px;
+  margin: 8px 0 12px;
+}
+
+.shop-filter-price__ranges::before,
+.shop-filter-price__ranges::after {
+  left: 7px;
+  right: 7px;
+  top: 12px;
+  height: 4px;
+}
+
+.shop-filter-price__ranges::before {
+  background: #dedede;
+}
+.shop-filter-price__ranges::after {
+  background: linear-gradient(
+    to right,
+    transparent 0 var(--price-range-start),
+    var(--color-primary) var(--price-range-start) var(--price-range-end),
+    transparent var(--price-range-end) 100%
+  );
+}
+
+.shop-filter-price input.shop-filter-price__range {
+  inset: 0 auto auto 7px;
+  width: calc(100% - 14px);
+  height: 28px;
+  min-height: 28px;
+}
+
+.shop-filter-price__range::-webkit-slider-runnable-track {
+  height: 4px;
+}
+
+.shop-filter-price__range::-moz-range-track {
+  height: 4px;
+}
+
+.shop-filter-price__range::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 2px solid var(--color-white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.shop-filter-price__range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+/* Slightly larger handles, aligned closely with the price field edges. */
+.shop-filter-price__ranges::before,
+.shop-filter-price__ranges::after {
+  left: 2px;
+  right: 2px;
+  top: 12px;
+  height: 5px;
+}
+
+.shop-filter-price input.shop-filter-price__range {
+  inset: 0 auto auto 2px;
+  width: calc(100% - 4px);
+  height: 30px;
+  min-height: 30px;
+}
+
+.shop-filter-price__range::-webkit-slider-runnable-track,
+.shop-filter-price__range::-moz-range-track {
+  height: 5px;
+}
+
+.shop-filter-price__range::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+}
+
+.shop-filter-price__range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+}
+/* Final, flat price-range geometry — no inherited browser spacing or shadows. */
+.shop-filter-price__ranges {
+  height: 30px;
+  margin: 8px -4px 12px;
+  overflow: visible;
+}
+
+.shop-filter-price__ranges::before,
+.shop-filter-price__ranges::after {
+  left: 4px;
+  right: 4px;
+  top: 12px;
+  height: 5px;
+  border-radius: 999px;
+}
+
+.shop-filter-price input.shop-filter-price__range {
+  inset: 0 auto auto 4px;
+  width: calc(100% - 8px);
+  height: 30px;
+  min-height: 30px;
+  vertical-align: middle;
+}
+
+.shop-filter-price__range::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+.shop-filter-price__range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  box-shadow: none;
+}
+/* Custom dual-price control: visual handles never overlap native range inputs. */
+.shop-filter-price__ranges {
+  height: 34px;
+  margin: 8px 0 12px;
+  position: relative;
+  touch-action: none;
+}
+.shop-filter-price__ranges::before,
+.shop-filter-price__ranges::after {
+  display: none;
+}
+.shop-filter-price__track,
+.shop-filter-price__fill {
+  border-radius: 999px;
+  height: 5px;
+  pointer-events: none;
+  position: absolute;
+  top: 14px;
+}
+.shop-filter-price__track {
+  background: #dedede;
+  left: 9px;
+  right: 9px;
+}
+.shop-filter-price__fill {
+  background: var(--color-primary);
+  left: var(--price-range-min-x, 9px);
+  right: calc(100% - var(--price-range-max-x, 9px));
+}
+.shop-filter-price input.shop-filter-price__range {
+  cursor: default;
+  height: 34px;
+  inset: 0;
+  min-height: 34px;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+.shop-filter-price__handle {
+  background: var(--color-primary);
+  border: 3px solid var(--color-white);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  height: 18px;
+  margin-left: -9px;
+  position: absolute;
+  top: 7px;
+  touch-action: none;
+  width: 18px;
+  z-index: 2;
+}
+.shop-filter-price__handle:active {
+  cursor: grabbing;
+}
+.shop-filter-price__handle--min {
+  left: var(--price-range-min-x, 9px);
+}
+.shop-filter-price__handle--max {
+  left: var(--price-range-max-x, 9px);
+}
+/* Native range inputs remain keyboard-accessible while the visible handles
+   provide the focus indicator. */
+.shop-filter-price__ranges:has(.shop-filter-price__range--min:focus-visible) .shop-filter-price__handle--min,
+.shop-filter-price__ranges:has(.shop-filter-price__range--max:focus-visible) .shop-filter-price__handle--max {
+  outline: 3px solid var(--color-dark);
+  outline-offset: 3px;
+}
+/* Subtle depth for the custom price range. */
+.shop-filter-price__fill {
+  box-shadow: 0 1px 3px rgba(227, 6, 19, 0.28);
+}
+.shop-filter-price__handle {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+}
+/* Reduce the empty lead-in above the mobile catalogue. */
+@media (max-width: 768px) {
+  body.post-type-archive-product .site-main,
+  body.tax-product_cat .site-main {
+    padding-top: 22px;
+  }
+
+  .shop-page-wrapper {
+    margin-top: 0;
+    gap: 18px;
+  }
+}
+/* The catalogue wrapper has an ID-based desktop padding rule; override it directly on phones. */
+@media (max-width: 768px) {
+  body.post-type-archive-product #primary > .site-main,
+  body.tax-product_cat #primary > .site-main {
+    padding-top: 12px;
+  }
+}
+/* No redundant grey divider between the closed mobile menu and catalogue filters. */
+@media (max-width: 768px) {
+  body.post-type-archive-product .site-header,
+  body.tax-product_cat .site-header {
+    border-bottom: 0;
+  }
+
+  body.post-type-archive-product .mobile-menu-toggle,
+  body.tax-product_cat .mobile-menu-toggle {
+    border-bottom: 0;
+  }
+}
+/* Keep one deliberate divider directly below the mobile menu only. */
+@media (max-width: 768px) {
+  body.post-type-archive-product .mobile-menu-toggle,
+  body.tax-product_cat .mobile-menu-toggle {
+    border-bottom: 1px solid #ededed;
+  }
+}

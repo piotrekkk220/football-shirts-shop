@@ -33,10 +33,11 @@ if (empty($product) || !$product->is_visible()) {
 
     <!-- Treść karty -->
     <div class="shirt-card__content">
-        <h3 class="shirt-card__title">
+        <?php $heading = is_product() ? 'h3' : 'h2'; ?>
+        <<?php echo $heading; ?> class="shirt-card__title">
             <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-        </h3>
-        
+        </<?php echo $heading; ?>>
+
         <div class="shirt-card__price">
             <?php echo $product->get_price_html(); ?>
         </div>

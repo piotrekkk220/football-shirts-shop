@@ -49,7 +49,12 @@ if (!is_wp_error($league_terms)) {
 }
 ?>
 <div class="shop-page-wrapper">
-    <aside class="shop-sidebar" aria-label="<?php echo esc_attr(
+    <!-- Keep the mobile filter row stable even before footer scripts load. -->
+    <button type="button" class="shop-filters-toggle" aria-controls="shop-sidebar-filters" aria-expanded="false">
+        <span aria-hidden="true">☷</span><?php echo football_shop_is_english() ? 'Filters' : 'Filtry'; ?>
+    </button>
+    <noscript><style>.shop-page-wrapper .shop-filters-toggle{display:none}.shop-page-wrapper #shop-sidebar-filters{display:block}</style></noscript>
+    <aside id="shop-sidebar-filters" class="shop-sidebar is-mobile-collapsible" aria-label="<?php echo esc_attr(
         football_shop_is_english() ? 'Product filters' : 'Filtry produktów',
     ); ?>">
         <form class="shop-filters-form" method="get" action="<?php echo esc_url($shop_filters_url); ?>">

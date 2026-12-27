@@ -1,18 +1,1 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const checkoutForm = document.querySelector('form.checkout');
-  const checkoutResult = document.querySelector('#football-shop-demo-checkout-result');
-  if (checkoutForm && checkoutResult) {
-    document.addEventListener(
-      'submit',
-      (event) => {
-        if (event.target !== checkoutForm) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        checkoutResult.hidden = false;
-        checkoutResult.focus({ preventScroll: true });
-        checkoutResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      },
-      true,
-    );
-  }
-});
+document.addEventListener("DOMContentLoaded",()=>{const o=document.querySelector("form.checkout");const e=document.querySelector("#football-shop-demo-checkout-result");if(o&&e){document.addEventListener("submit",t=>{if(t.target!==o)return;t.preventDefault();t.stopImmediatePropagation();e.hidden=false;e.focus({preventScroll:true});e.scrollIntoView({behavior:"smooth",block:"center"})},true)}});

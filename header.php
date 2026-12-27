@@ -8,7 +8,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a class="skip-link screen-reader-text" href="#main-content">
+<a class="skip-link screen-reader-text" href="<?php echo function_exists('is_woocommerce') && is_woocommerce() ? '#main' : '#main-content'; ?>">
     <?php esc_html_e('Przejdź do treści', 'football-shop'); ?>
 </a>
 
