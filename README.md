@@ -4,9 +4,9 @@ A Polish and English WooCommerce demo for finding a football shirt, selecting a 
 
 ## Live demo
 
-[Open the public demo](https://zevoristudio.pl/realizacje/footballshirtsshop/) · [Screenshots](#screenshots)
+[Open the public demo](https://footballshirts.zevoristudio.pl/) · [Screenshots](#screenshots)
 
-The public version is a static preview. Product management, cart requests and the simulated checkout require the WordPress setup below.
+Use the local WordPress setup below to test the simulated checkout.
 
 ## Technologies
 
@@ -36,14 +36,23 @@ Compare `/` and `/en/`, then check a product page for its name in the descriptio
 
 ## Performance
 
-Lighthouse 13.9.1 · 27 December 2026 · [Public demo](https://zevoristudio.pl/realizacje/footballshirtsshop/)
+[Demo homepage](https://footballshirts.zevoristudio.pl/) · 27 December 2026
 
-| Device | Performance | Accessibility | Best practices | SEO | LCP | CLS | PageSpeed performance |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile | 100 | 94 | 100 | 69 | 1.3 s | 0 | [100/100](https://pagespeed.web.dev/analysis/https-zevoristudio-pl-realizacje-footballshirtsshop/kju2dsj8j7gtbsmx5fivei?form_factor=mobile) |
-| Desktop | 99 | 94 | 100 | 69 | 0.8 s | 0.006 | [100/100](https://pagespeed.web.dev/analysis/https-zevoristudio-pl-realizacje-footballshirtsshop/kju2dsj8j7gtbsmx5fivei?form_factor=desktop) |
+### Google PageSpeed Insights
 
-The last column links to separate Google PageSpeed Insights lab runs. All other columns come from one Lighthouse CLI run per device profile. The demo uses `noindex`, which affects the SEO score. These measurements describe the demo homepage and can vary between runs.
+| Report | Performance | Accessibility | Best practices | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| [Mobile](https://pagespeed.web.dev/analysis/https-footballshirts-zevoristudio-pl/ncox20vc0wju5jrxuded4i?form_factor=mobile) | 99 | 100 | 100 | 100 |
+| [Desktop](https://pagespeed.web.dev/analysis/https-footballshirts-zevoristudio-pl/ncox20vc0wju5jrxuded4i?form_factor=desktop) | 100 | 97 | 100 | 100 |
+
+### Lighthouse CLI 13.9.1
+
+| Device | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 94 | 100 | 100 | 100 | 1.7 s | 0 |
+| Desktop | 95 | 97 | 100 | 100 | 0.7 s | 0.009 |
+
+Each tool measured the public homepage separately, one site at a time. These lab scores can vary with the test environment and network conditions.
 
 ## Installation
 
